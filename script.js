@@ -23,14 +23,14 @@ const DEMOS = [
     description: "Try Firefox's free built-in VPN on your phone, with no extra app or sign-in needed to start.",
     duration: "27 sec",
     tag: "Mobile",
-    video: "https://drive.google.com/file/d/1vItKzYG_gaa5p5-dO2roq6ip6LKUYcXZ/view?usp=sharing",
+    video: "assets/vpn-android.mp4",
     thumbnail: "assets/vpn-android.jpg",
   },
   {
     title: "Japan Onboarding",
     description: "A first-run experience made for Japanese users, with local shortcuts and search engines.",
     duration: "32 sec",
-    video: "https://drive.google.com/file/d/1wftNkfTKIh-KqLhiM4KCTBsqPggjHmU1/view?usp=sharing",
+    video: "assets/japan-onboarding.mp4",
     thumbnail: "assets/japan-onboarding.jpg",
   },
   {
@@ -38,7 +38,7 @@ const DEMOS = [
     description: "Tell us when a website isn't working in Firefox, in just a few taps from your phone.",
     duration: "38 sec",
     tag: "Mobile",
-    video: "https://drive.google.com/file/d/11Q6Mfr-aP4hj53gukPE2-vaHdBaPqC8l/view?usp=sharing",
+    video: "assets/webcompat-report-android.mp4",
     thumbnail: "assets/webcompat-report-android.jpg",
   },
 ];
@@ -84,7 +84,7 @@ function playerHtml(demo, autoplay) {
   const title = escapeHtml(demo.title);
   const src = escapeHtml(toEmbedUrl(demo.video, autoplay));
   if (/\.(mp4|webm|ogg)(\?|$)/i.test(demo.video)) {
-    return `<video controls preload="metadata" ${autoplay ? "autoplay" : ""} src="${src}" aria-label="${title}"></video>`;
+    return `<video controls playsinline preload="metadata" ${autoplay ? "autoplay" : ""} src="${src}" aria-label="${title}"></video>`;
   }
   return `<iframe src="${src}" title="${title}"
     allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
@@ -181,7 +181,10 @@ document.getElementById("demo-grid").addEventListener("click", (event) => {
   const preview = event.target.closest("[data-play]");
   if (!preview) return;
   markActivity();
+  const frame = preview.parentElement;
   preview.outerHTML = playerHtml(DEMOS[preview.dataset.play], true);
+  // Start right away, so one click on the preview is enough.
+  frame.querySelector("video")?.play().catch(() => {});
 });
 
 renderDemos();
