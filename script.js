@@ -17,6 +17,7 @@ const FEATURE_ROTATE_SECONDS = 20;
 //    With no featured demo, all cards are the same size and nothing rotates.
 //    Panopto videos get their preview image automatically. For other videos you can
 //    add `thumbnail: "assets/my-preview.jpg"` to show a preview before playing.
+//    `tag` can be one label ("Mobile") or a list (["iOS", "Mobile"]).
 const DEMOS = [
   {
     title: "Built-in VPN on Android",
@@ -40,6 +41,14 @@ const DEMOS = [
     tag: "Mobile",
     video: "assets/webcompat-report-android.mp4",
     thumbnail: "assets/webcompat-report-android.jpg",
+  },
+  {
+    title: "Wallpapers for iOS",
+    description: "Make Firefox feel personal with a new wallpaper in a few taps, and change it any time.",
+    duration: "30 sec",
+    tag: ["iOS", "Mobile"],
+    video: "assets/wallpapers-ios.mp4",
+    thumbnail: "assets/wallpapers-ios.jpg",
   },
 ];
 
@@ -125,7 +134,7 @@ function renderDemos() {
       <div class="demo-body">
         <div class="demo-meta">
           ${featured ? `<span class="tag tag--featured">Featured</span>` : ""}
-          ${demo.tag ? `<span class="tag">${escapeHtml(demo.tag)}</span>` : ""}
+          ${[].concat(demo.tag || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
           ${demo.duration ? `<span class="duration">${escapeHtml(demo.duration)}</span>` : ""}
         </div>
         <h3>${escapeHtml(demo.title)}</h3>
